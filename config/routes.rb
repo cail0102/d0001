@@ -3,18 +3,11 @@ Rails.application.routes.draw do
   root 'pages#homepage'
 
   # Registro de usuarios
-  get 'signup', to: 'users#new', as: 'signup'
-  post 'users', to: 'users#create'
+  get '/signup', to: 'users#new', as: 'signup'
+  post '/users', to: 'users#create', as: 'users'
 
-  # Inicio de sesión
-  get 'login', to: 'sessions#new', as: 'login'
-  post 'login', to: 'sessions#create'
-
-  # Cierre de sesión
-  delete 'logout', to: 'sessions#destroy', as: 'logout'
-
-  # Opcional: perfil de usuario
-  get 'profile', to: 'users#show', as: 'profile'
-
-  # Puedes agregar otras rutas aquí
+  # Sesiones (login/logout)
+  get '/login', to: 'sessions#new', as: 'login'
+  post '/login', to: 'sessions#create'
+  delete '/logout', to: 'sessions#destroy', as: 'logout'
 end
