@@ -1,0 +1,16 @@
+<h1>Login Administrador</h1>
+
+<% if flash[:alert] %>
+  <div class="alert alert-danger"><%= flash[:alert] %></div>
+<% end %>
+
+<%= form_with url: admin_login_path, local: true do |form| %>
+  <%= form.label :email %>
+  <%= form.email_field :email, class: "form-control" %>
+
+  <%= form.label :password %>
+  <%= form.password_field :password, class: "form-control" %>
+
+  <%= form.submit "Ingresar", class: "btn btn-primary" %>
+<% end %>
+
